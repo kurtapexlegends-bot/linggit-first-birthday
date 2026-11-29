@@ -78,12 +78,13 @@ export function StorybookApp({
     }
 
     syncHash();
+    audioController.prepareLullaby(musicSrc);
     window.addEventListener("hashchange", syncHash);
     return () => {
       window.clearTimeout(openTimer.current);
       window.removeEventListener("hashchange", syncHash);
     };
-  }, []);
+  }, [musicSrc]);
 
   const goToScene = useCallback(
     (nextIndex: number) => {
@@ -151,16 +152,18 @@ export function StorybookApp({
         setOpening(false);
         window.scrollTo({ top: 0, behavior: "instant" });
       },
-      prefersReducedMotion ? 0 : 720
+      prefersReducedMotion ? 0 : 1150
     );
   }
 
   function toggleSound() {
     const nextMuted = opened && !musicStarted ? false : !muted;
     audioController.setMuted(nextMuted);
-    if (opened && !musicStarted) {
+    if (opened && !musicStarted && !nextMuted) {
       audioController.startLullaby(musicSrc);
       setMusicStarted(true);
+    } else if (!nextMuted && opened) {
+      audioController.resumePlayback();
     }
     setMuted(nextMuted);
     try {

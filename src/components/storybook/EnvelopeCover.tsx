@@ -31,7 +31,7 @@ export function EnvelopeCover({ settings, dates, coverSrc, opening, onOpen }: En
     const start = drag.current;
     if (!start || start.id !== event.pointerId || opening) return;
     const delta = start.startY - event.clientY;
-    if (Math.abs(delta) > 8) {
+    if (Math.abs(delta) > 14) {
       moved.current = true;
       setIsDragging(true);
     }
@@ -107,7 +107,7 @@ export function EnvelopeCover({ settings, dates, coverSrc, opening, onOpen }: En
         initial={prefersReducedMotion ? false : { opacity: 0, y: 34, scale: 0.94 }}
         animate={
           opening
-            ? { scale: 1.04, y: -10 }
+            ? { opacity: 1, scale: 1.04, y: -10 }
             : prefersReducedMotion
               ? { opacity: 1, y: 0, scale: 1 }
               : { opacity: 1, y: [0, -7, 0], scale: 1 }
@@ -150,15 +150,17 @@ export function EnvelopeCover({ settings, dates, coverSrc, opening, onOpen }: En
             aria-hidden="true"
             animate={
               opening
-                ? { y: "-52%", opacity: 1 }
+                ? { y: "-58%", scale: 1.03, opacity: 1 }
                 : isDragging
-                  ? { y: -pullPx, opacity: 1 }
-                  : { y: "4%", opacity: 0.96 }
+                  ? { y: -pullPx, scale: 1, opacity: 1 }
+                  : { y: "4%", scale: 1, opacity: 0.96 }
             }
             transition={
               isDragging
                 ? { type: "tween", duration: 0 }
-                : { type: "spring", stiffness: 260, damping: 22 }
+                : opening
+                  ? { delay: 0.12, type: "spring", stiffness: 210, damping: 20 }
+                  : { type: "spring", stiffness: 260, damping: 22 }
             }
             className="absolute inset-x-[6%] top-[7%] bottom-[12%] z-[2] rounded-lg bg-[#fffbf2] border border-[#e3bf75] shadow-md flex flex-col items-center justify-start pt-5 px-4 text-center"
           >
@@ -229,7 +231,7 @@ export function EnvelopeCover({ settings, dates, coverSrc, opening, onOpen }: En
 
         {/* Single Clear Tactile Cue */}
         <motion.div
-          animate={opening ? { opacity: 0 } : { opacity: 1 }}
+          animate={opening ? { opacity: 0.92, y: 4 } : { opacity: 1, y: 0 }}
           className="mt-5 inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#c94b77] text-[#fffbf2] text-sm font-bold shadow-md pointer-events-none"
         >
           <ArrowUp className="w-4 h-4 animate-bounce" aria-hidden="true" />
